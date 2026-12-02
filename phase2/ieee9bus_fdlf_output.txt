@@ -1,0 +1,73 @@
+﻿
+======================================================================
+  IEEE 9-BUS FAST DECOUPLED LOAD FLOW (FDLF) CONVERGENCE REPORT
+======================================================================
+Numerical Method       : Fast Decoupled Load Flow (Stott-Alsac XB Method)
+Mathematical Model     : Decoupled AC Balance (dP/V = B' dTheta, dQ/V = B'' dV)
+Linear System Solver   : scipy.sparse.linalg.splu (Constant LU Factorization)
+Mismatch Tolerance     : 1.00e-06 pu
+Convergence Status     : CONVERGED
+Convergence Iteration  : Iteration 5 (solution obtained)
+Final Mismatch Error   : 2.9896e-07 pu
+Execution Time         : 3.460 ms
+
+--- FDLF Iteration Progress ---
+  Iteration  0 : Max Mismatch =   902.777778 MVA
+  Iteration  1 : Max Mismatch =    44.983579 MVA
+  Iteration  2 : Max Mismatch =     2.243824 MVA
+  Iteration  3 : Max Mismatch =     0.036227 MVA
+  Iteration  4 : Max Mismatch =     0.001349 MVA
+  Iteration  5 : Max Mismatch =     0.000030 MVA  <-- Solved & CONVERGED at iteration 5
+======================================================================
+
+
+================================================================
+IEEE 9-BUS FDLF RESULTS  (loads: constant_z)
+================================================================
+
+--- Bus voltages ---
+        V_pu     V_kV  Angle_deg
+name                            
+Bus 1 1.0400  17.1600     0.0000
+Bus 2 1.0250  18.4500     8.9314
+Bus 3 1.0250  14.1450     4.2896
+Bus 4 1.0258 235.9299    27.6574
+Bus 5 0.9960 229.0876    25.8388
+Bus 6 1.0118 232.7199    26.0302
+Bus 7 1.0254 235.8484    33.3692
+Bus 8 1.0148 233.4095    30.2970
+Bus 9 1.0319 237.3308    31.5903
+
+--- Generators ---
+       P_MW   Q_MVAr
+G1  75.7030  27.2190
+G2 163.0000   7.2165
+G3  85.0000 -10.0196
+
+--- Loads (actual consumption at solved voltage) ---
+           P_MW  Q_MVAr
+Load A 124.0102 49.6041
+Load B  92.1412 30.7137
+Load C 102.9867 36.0454
+
+--- Lines (P0/Q0 sending end, P1/Q1 receiving end) ---
+        P0_MW  Q0_MVAr    P1_MW  Q1_MVAr  S0_MVA  Ploss_MW
+L4-5  41.8626  22.3222 -41.6013 -38.0907 47.4421    0.2613
+L4-6  33.8403   1.4503 -33.6399 -16.7662 33.8714    0.2004
+L5-7 -82.4090 -11.5134  84.6038  -8.7105 83.2094    2.1949
+L6-9 -58.5013 -13.9475  59.8123 -17.7229 60.1410    1.3110
+L7-8  78.3962   0.0906 -77.8943 -11.3454 78.3962    0.5019
+L8-9 -25.0925 -24.6999  25.1877   3.6175 35.2096    0.0952
+
+--- Transformers (bus0 = generator side) ---
+          P0_MW  Q0_MVAr     P1_MW  Q1_MVAr   S0_MVA  Ploss_MW
+TF 4-1  75.7030  27.2190  -75.7030 -23.7725  80.4476   -0.0000
+TF 7-2 163.0000   7.2165 -163.0000   8.6199 163.1597   -0.0000
+TF 9-3  85.0000 -10.0196  -85.0000  14.1054  85.5885   -0.0000
+
+--- Power balance ---
+Total generation  P_G    = 323.7030 MW
+Total load        P_L    = 319.1382 MW
+Branch losses     P_loss = 4.5647 MW  (lines + transformers)
+Check P_G - P_L - P_loss = 5.93e-05 MW
+Reactive: Q_G = 24.4159, Q_L = 116.3632, branch net = -91.9473 MVAr, check Q_G - Q_L - Q_branch = 1.02e-06
